@@ -20,45 +20,45 @@ const LlmConfigForm: React.FC<Props> = ({ value, onChange }) => {
   };
 
   return (
-    <div className="bg-gray-800 p-4 rounded shadow">
-      <h3 className="mb-3 text-md font-semibold">AI Configuration</h3>
-      <div className="mb-3">
-          <label className="block mb-1">Provider</label>
-          <select
-            className="w-full p-2 bg-gray-700 rounded"
-            value={value.provider}
-            onChange={(e) => update('provider', e.target.value as LlmProvider)}
-          >
-            {providers.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
+    <div className="bg-gray-700/50 border border-gray-600 rounded-lg p-4">
+      <h3 className="mb-3 text-lg font-semibold text-gray-200">AI Configuration</h3>
+      <div className="mb-4">
+        <label className="block mb-1 text-sm font-medium">Provider</label>
+        <select
+          className="w-full p-2 bg-gray-800 border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={value.provider}
+          onChange={(e) => update('provider', e.target.value as LlmProvider)}
+        >
+          {providers.map((p) => (
+            <option key={p} value={p}>
+              {p}
+            </option>
+          ))}
+        </select>
       </div>
-      <div className="mb-3">
-        <label className="block mb-1">API Key</label>
+      <div className="mb-4">
+        <label className="block mb-1 text-sm font-medium">API Key</label>
         <input
-          className="w-full p-2 bg-gray-700 rounded"
+          className="w-full p-2 bg-gray-800 border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           type="password"
           value={value.apiKey}
           onChange={(e) => update('apiKey', e.target.value)}
         />
       </div>
-      <div className="mb-3">
-        <label className="block mb-1">Model</label>
+      <div className="mb-4">
+        <label className="block mb-1 text-sm font-medium">Model</label>
         <input
-          className="w-full p-2 bg-gray-700 rounded"
+          className="w-full p-2 bg-gray-800 border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           type="text"
           value={value.model}
           onChange={(e) => update('model', e.target.value)}
         />
       </div>
       {value.provider === 'openrouter' && (
-        <div className="mb-3">
-          <label className="block mb-1">Base URL (optional)</label>
+        <div className="mb-4">
+          <label className="block mb-1 text-sm font-medium">Base URL (optional)</label>
           <input
-            className="w-full p-2 bg-gray-700 rounded"
+            className="w-full p-2 bg-gray-800 border border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             value={value.baseUrl || ''}
             onChange={(e) => update('baseUrl', e.target.value)}

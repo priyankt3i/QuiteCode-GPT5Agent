@@ -11,11 +11,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QuietCode</title>
-    <!-- Tailwind CSS for styling -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.5/dist/tailwind.min.css"
-      rel="stylesheet"
-    />
+    <!-- Tailwind CSS for styling. Using the CDN script provides access to the
+         entire Tailwind API without needing a build step. We enable dark
+         mode and apply it to the root element so the default experience is
+         dark. -->
+    <script>
+      // Configure Tailwind to support dark mode via the "class" strategy
+      tailwind = { config: { darkMode: 'class' } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Force dark mode by default for a zen-like look
+      document.documentElement.classList.add('dark');
+    </script>
   </head>
   <body class="bg-gray-900 text-white">
     <!-- Application will be mounted here -->

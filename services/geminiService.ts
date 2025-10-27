@@ -51,12 +51,82 @@ export async function generateChanges(
  * response to avoid network calls in the demo.
  */
 async function generateWithGemini(prompt: string, config: LlmConfig): Promise<ChangeProposal> {
-  console.warn('Gemini provider is not implemented in this demo');
-  return {
-    summary: 'Gemini provider not implemented',
-    changes: [],
-  };
+  // Use the Google Generative Language API to call a Gemini model. The API
+  // requires an API key and is subject to CORS when called directly from
+  // a browser. See the official docs for details on client‑side usage【95907082528331†L124-L135】. We set
+  // response_mime_type to "application/json" so the model returns a JSON
+  // payload that we can parse into a ChangeProposal. If the request fails
+  // (often due to CORS), we return a descriptive error.
+  try {
+    // Determine the model name. Gemini models must be specified without the
+    // "models/" prefix. If no model is provided, default to gemini‑pro.
+    const model = config.model || 'gemini-pro';
+
+    // Construct the endpoint. The API baseUrl can be overridden via llmConfig,
+    // but defaults to the public generative language API.
+    const base = config.baseUrl || 'https://generativelanguage.googleapis.com/v1beta';
+    const endpoint = `${base}/models/${model}:generateContent`;
+
+    // Build the request payload. A single "contents" entry is supplied with the
+    // prompt text. The generationConfig requests JSON output.
+    const requestBody: any = {
+      contents: [
+        {
+          parts: [{ text: prompt }],
+        },
+      ],
+      generationConfig: {
+        response_mime_type: 'application/json',
+      },
+    };
+
+    // Issue the HTTP request. The API key is passed as a query parameter.
+    const response = await fetch(`${endpoint}?key=${config.apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      return {
+        summary: `Gemini API error: ${response.status} ${errText}`,
+        changes: [],
+      };
+    }
+
+    // Parse the JSON response. The generated text is nested in candidates[0].
+    const data = await response.json();
+    const text =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+    if (!text) {
+      return {
+        summary: 'Empty response from Gemini',
+        changes: [],
+      };
+    }
+
+    try {
+      const parsed = JSON.parse(text);
+      return parsed;
+    } catch {
+      return {
+        summary: 'Invalid JSON returned by Gemini',
+        changes: [],
+      };
+    }
+  } catch (err: any) {
+    // If the fetch fails (e.g. due to CORS), surface a meaningful message.
+    return {
+      summary: `Gemini fetch error: ${err?.message || err}. The Gemini API may block browser requests due to CORS; consider using a proxy or OpenRouter instead.`,
+      changes: [],
+    };
+  }
 }
+
 
 /**
  * Generic implementation for providers compatible with the OpenAI API schema

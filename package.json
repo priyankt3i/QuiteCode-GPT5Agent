@@ -1,0 +1,26 @@
+{
+  "name": "quietcode",
+  "version": "0.1.0",
+  "description": "AI-native in-browser IDE for a zen-like coding experience.",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@isomorphic-git/lightning-fs": "^4.6.2",
+    "isomorphic-git": "^1.19.1",
+    "jszip": "^3.10.1",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vite": "^4.0.0",
+    "tailwindcss": "^3.3.5",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  }
+}

@@ -82,8 +82,8 @@ const TreeNode: React.FC<{
 const FileExplorer: React.FC<Props> = ({ files, selected, onSelect, onDownload, onSettings, onCreate, onHistory }) => {
   const tree = buildTree(files);
   return (
-    <div className="bg-gray-800 text-gray-200 w-64 p-2 flex flex-col">
-      <div className="flex justify-between items-center mb-2 text-sm">
+    <div className="bg-gray-800/80 backdrop-blur-sm border-r border-gray-700 text-gray-200 w-64 p-3 flex flex-col">
+      <div className="flex justify-between items-center mb-3 text-sm">
         <button title="Download Project" onClick={onDownload} className="p-1 hover:bg-gray-700 rounded">
           <DownloadIcon />
         </button>
@@ -97,7 +97,7 @@ const FileExplorer: React.FC<Props> = ({ files, selected, onSelect, onDownload, 
           H
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto pr-1">
         {tree.map((node) => (
           <TreeNode key={node.path} node={node} selected={selected} onSelect={(p) => onSelect(p)} />
         ))}

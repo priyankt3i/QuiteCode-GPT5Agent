@@ -17,8 +17,8 @@ const CreateNodeModal: React.FC<Props> = ({ onClose, onCreate }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-      <div className="bg-gray-800 text-gray-200 p-4 rounded w-80 shadow-lg">
-        <h2 className="text-xl font-bold mb-3">Create New {isFolder ? 'Folder' : 'File'}</h2>
+      <div className="bg-gray-800/90 backdrop-blur-sm text-gray-200 p-6 rounded-lg w-80 shadow-2xl">
+        <h2 className="text-2xl font-bold mb-4">Create New {isFolder ? 'Folder' : 'File'}</h2>
         <input
           className="w-full p-2 mb-3 bg-gray-700 rounded"
           placeholder="Enter path e.g. src/components/NewFile.tsx"

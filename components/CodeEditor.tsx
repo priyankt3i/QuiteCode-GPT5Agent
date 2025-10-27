@@ -10,7 +10,7 @@ interface Props {
 
 const CodeEditor: React.FC<Props> = ({ content }) => {
   return (
-    <div className="flex-1 bg-gray-900 text-gray-100 p-2 overflow-auto border-r border-gray-700">
+    <div className="flex-1 bg-gray-900/80 backdrop-blur-sm text-gray-100 p-3 overflow-auto border-r border-gray-700">
       {content ? (
         <pre className="whitespace-pre text-xs">{content}</pre>
       ) : (
