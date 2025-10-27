@@ -1,0 +1,42 @@
+<!--
+  QuietCode
+  This is the entry point for the QuietCode IDE. It loads all required
+  dependencies from public CDNs and mounts the React application into the
+  #root element. LightningFS and isomorphic-git are loaded from unpkg as
+  recommended in the official docs【718466027374568†L164-L176】.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuietCode</title>
+    <!-- Tailwind CSS for styling -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.5/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-900 text-white">
+    <!-- Application will be mounted here -->
+    <div id="root"></div>
+
+    <!-- React and ReactDOM -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel for in‑browser transpilation when bundling the preview -->
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+    <!-- LightningFS and isomorphic-git. These are loaded via unpkg as recommended in the docs【718466027374568†L164-L176】. -->
+    <script src="https://unpkg.com/@isomorphic-git/lightning-fs@4.6.2/dist/lightning-fs.min.js"></script>
+    <script src="https://unpkg.com/isomorphic-git@1.19.1/dist/bundle.umd.js"></script>
+
+    <!-- Additional libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+
+    <!-- The React application entry point (compiled at build time) -->
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
